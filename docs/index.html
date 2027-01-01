@@ -45,7 +45,8 @@ h1 span { display: block; }
 .btn:hover { background: var(--red); color: #fff; }
 .small { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 
-/* Ukázka: přepínač a dvě okna */
+/* Ukázka: dva přepínače jako v rozšíření, každý nad svým oknem */
+.try { margin: 0 0 20px; color: var(--muted); }
 .switch { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; font-weight: 600; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; width: 52px; height: 30px; margin: 0; cursor: pointer; }
 .switch i { width: 52px; height: 30px; border-radius: 30px; background: var(--tile); position: relative; transition: background .25s; }
@@ -53,11 +54,13 @@ h1 span { display: block; }
 .switch input:checked + i { background: var(--red); }
 .switch input:checked + i::after { translate: 22px 0; }
 .switch input:focus-visible + i { outline: 3px solid var(--red); outline-offset: 3px; }
-.switch .yes, .switch input:checked ~ span .no { display: none; }
-.switch input:checked ~ span .yes { display: inline; }
+.switch b { position: relative; font-weight: inherit; }
+.switch b::after { content: ""; position: absolute; inset: 45% -3px auto; height: 2.5px; border-radius: 3px; background: var(--red); transform: rotate(-9deg); clip-path: inset(0 100% 0 0); transition: clip-path .3s; }
+.switch input:checked ~ span b::after { clip-path: inset(0); }
 
-.windows { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px; }
-.win { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.windows { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+.side { min-width: 0; }
+.win { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
 .url { padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .body { display: grid; grid-template-columns: 92px minmax(0, 1fr); height: 348px; }
 .menu { margin: 0; padding: 14px 0 0 16px; list-style: none; font-size: 14px; }
@@ -89,8 +92,8 @@ h1 span { display: block; }
 .shelf > div { overflow: hidden; min-height: 0; }
 .shelf p { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--red); }
 .shelf .tall { padding-bottom: 14px; }
-.demo:has(#on:checked) .gone, .demo:has(#on:checked) .shelf { grid-template-rows: 0fr; opacity: 0; }
-.demo:has(#on:checked) .grid b { opacity: 0; scale: .92; }
+.side:has(:checked) .gone, .side:has(:checked) .shelf { grid-template-rows: 0fr; opacity: 0; }
+.side:has(:checked) .grid b { opacity: 0; scale: .92; }
 
 h2 { margin: 0 0 26px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; }
 h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
@@ -124,11 +127,10 @@ section { padding-block: clamp(34px, 5vw, 56px); }
 .ext { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 14px; }
 .dev { display: inline-flex; align-items: center; gap: 8px; }
 .dev::after { content: ""; width: 30px; height: 17px; border-radius: 17px; background: radial-gradient(circle at 21.5px 50%, #fff 6px, var(--red) 6.5px); }
-.acts { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
-.acts span { padding: 6px 11px; border-radius: 16px; background: var(--soft); }
-.acts .hit { border-radius: 16px; outline-offset: 3px; font-weight: 600; }
+.zone { display: grid; justify-items: center; gap: 12px; margin-top: 12px; padding: 20px 12px 16px; border: 2.5px dashed var(--red); border-radius: 10px; font-weight: 600; }
+.zip { padding: 9px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); rotate: -4deg; }
 
-.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 40px; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
 .notes p { margin: 6px 0 0; color: var(--muted); text-wrap: pretty; }
 footer { margin-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px 40px; }
@@ -144,7 +146,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   h1 span + span .cut::after { animation-delay: .75s; }
   @keyframes cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -158,24 +160,30 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <h1><span>Instagram bez <b class="cut">Reels</b>.</span> <span>YouTube bez <b class="cut">Shorts</b>.</span></h1>
     <p class="lead">Rozšíření do Chromu, které schová nekonečný proud krátkých videí. Hledání, zprávy i&nbsp;běžná videa zůstanou.</p>
     <p class="cta"><a class="btn" href="bez-reels-a-shorts.zip" download>Stáhnout rozšíření</a><a href="#instalace">Jak ho nainstalovat</a></p>
-    <p class="small">ZIP, 9 kB, zdarma. Pro Chrome na počítači.</p>
+    <p class="small">Verze 1.1, ZIP 14 kB, zdarma. Pro Chrome na počítači.</p>
   </div>
 
   <section class="wrap demo" id="ukazka" aria-label="Ukázka, co rozšíření dělá">
-    <label class="switch"><input type="checkbox" role="switch" id="on" checked><i></i><span>Rozšíření je <span class="yes">zapnuté</span><span class="no">vypnuté</span></span></label>
-    <div class="windows" aria-hidden="true">
-      <div class="win">
-        <div class="url">instagram.com</div>
-        <div class="body">
-          <ul class="menu"><li><span><em>Domů</em></span></li><li class="gone"><span><em>Reels</em></span></li><li><span><em>Zprávy</em></span></li><li class="here"><span><em>Hledat</em></span></li><li><span><em>Profil</em></span></li></ul>
-          <div class="page"><div class="find">Hledat</div><div class="grid tiles"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+    <p class="try">Tyhle dva přepínače najdeš po přidání pod ikonou rozšíření. Zkus si je.</p>
+    <div class="windows">
+      <div class="side">
+        <label class="switch"><input type="checkbox" role="switch" id="instagram" checked><i></i><span>Instagram bez <b>Reels</b></span></label>
+        <div class="win" aria-hidden="true">
+          <div class="url">instagram.com</div>
+          <div class="body">
+            <ul class="menu"><li><span><em>Domů</em></span></li><li class="gone"><span><em>Reels</em></span></li><li><span><em>Zprávy</em></span></li><li class="here"><span><em>Hledat</em></span></li><li><span><em>Profil</em></span></li></ul>
+            <div class="page"><div class="find">Hledat</div><div class="grid tiles"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+          </div>
         </div>
       </div>
-      <div class="win">
-        <div class="url">youtube.com</div>
-        <div class="body">
-          <ul class="menu"><li class="here"><span><em>Domů</em></span></li><li class="gone"><span><em>Shorts</em></span></li><li><span><em>Odběry</em></span></li><li><span><em>Historie</em></span></li></ul>
-          <div class="page"><div class="videos"><s></s><s></s><s></s></div><div class="shelf"><div><p>Shorts</p><div class="tall tiles"><b></b><b></b><b></b><b></b><b></b></div></div></div><div class="videos"><s></s><s></s><s></s></div><div class="videos"><s></s><s></s><s></s></div></div>
+      <div class="side">
+        <label class="switch"><input type="checkbox" role="switch" id="youtube" checked><i></i><span>YouTube bez <b>Shorts</b></span></label>
+        <div class="win" aria-hidden="true">
+          <div class="url">youtube.com</div>
+          <div class="body">
+            <ul class="menu"><li class="here"><span><em>Domů</em></span></li><li class="gone"><span><em>Shorts</em></span></li><li><span><em>Odběry</em></span></li><li><span><em>Historie</em></span></li></ul>
+            <div class="page"><div class="videos"><s></s><s></s><s></s></div><div class="shelf"><div><p>Shorts</p><div class="tall tiles"><b></b><b></b><b></b><b></b><b></b></div></div></div><div class="videos"><s></s><s></s><s></s></div><div class="videos"><s></s><s></s><s></s></div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -209,35 +217,36 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <h2>Instalace</h2>
     <ol class="steps">
       <li>
-        <div><h3>Stáhni ZIP a&nbsp;rozbal ho</h3><p>Složku dej někam, kde zůstane, třeba do Dokumentů. Chrome rozšíření čte přímo z&nbsp;ní, takže ji pak nemaž.</p></div>
+        <div><h3>Stáhni ZIP</h3><p>Nerozbaluj ho, Chrome si s&nbsp;ním poradí sám.</p></div>
       </li>
       <li>
-        <div><h3>Otevři stránku s&nbsp;rozšířeními</h3><p>V&nbsp;Chromu klikni vpravo nahoře na ikonu puzzle a&nbsp;pak na „Spravovat rozšíření“. Nebo napiš do adresního řádku <code>chrome://extensions</code>.</p></div>
+        <div><h3>Otevři stránku s&nbsp;rozšířeními</h3><p>V&nbsp;Chromu klikni vpravo nahoře na ikonu puzzle a&nbsp;pak na „Spravovat rozšíření“. Na Macu to jde i&nbsp;z&nbsp;horní lišty přes Okno → Rozšíření. Nebo napiš do adresního řádku <code>chrome://extensions</code>.</p></div>
         <div class="fig" aria-hidden="true">
           <div class="bar"><span class="addr"></span><i class="dot"></i><i class="dot"></i><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4.5a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h1.500a2 2 0 0 1 0 4H18v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4h1a2 2 0 0 0 0-4H4V7a1 1 0 0 1 1-1h4z"/></svg></span><i class="dot"></i></div>
           <div class="pop"><u></u><u></u><span class="hit">Spravovat rozšíření</span></div>
         </div>
       </li>
       <li>
-        <div><h3>Zapni „Režim pro vývojáře“</h3><p>Přepínač je na stránce vpravo nahoře. Po zapnutí se objeví nová řada tlačítek.</p></div>
+        <div><h3>Zapni „Režim pro vývojáře“</h3><p>Přepínač je na stránce vpravo nahoře. Nech ho zapnutý i&nbsp;potom, bez něj může Chrome ručně přidaná rozšíření vypnout.</p></div>
         <div class="fig ext" aria-hidden="true"><strong>Rozšíření</strong><span class="dev hit">Režim pro vývojáře</span></div>
       </li>
       <li>
-        <div><h3>Klikni na „Načíst rozbalené“</h3><p>Vyber rozbalenou složku <code>bez-reels-a-shorts</code>, přímo tu, ve které leží soubor <code>manifest.json</code>.</p></div>
-        <div class="fig ext" aria-hidden="true"><div class="acts"><span class="hit">Načíst rozbalené</span><span>Zabalit rozšíření</span><span>Aktualizovat</span></div></div>
+        <div><h3>Přetáhni ZIP na tu stránku</h3><p>Najdi ho ve stažených souborech, chytni ho a&nbsp;pusť na stránku s&nbsp;rozšířeními.</p><p>Nebere ho? Rozbal ho, klikni na „Načíst rozbalené“ a&nbsp;vyber vzniklou složku. Tu pak nemaž, Chrome z&nbsp;ní rozšíření pořád čte.</p></div>
+        <div class="fig" aria-hidden="true"><strong>Rozšíření</strong><div class="zone"><span class="zip">bez-reels-a-shorts.zip</span>Nainstalujte přetažením</div></div>
       </li>
       <li>
-        <div><h3>Obnov karty s&nbsp;Instagramem a&nbsp;YouTube</h3><p>Změna se projeví až po novém načtení stránky.</p></div>
+        <div><h3>Hotovo</h3><p>Otevře se stránka, která ti to potvrdí. Karty s&nbsp;Instagramem a&nbsp;YouTube obnovovat nemusíš.</p></div>
       </li>
     </ol>
-    <p class="small">V&nbsp;anglickém Chromu hledej Manage extensions, Developer mode a&nbsp;Load unpacked.</p>
+    <p class="small">V&nbsp;anglickém Chromu hledej Manage Extensions, Developer mode a&nbsp;Load unpacked.</p>
   </section>
 
   <section class="wrap">
     <h2>Dobré vědět</h2>
     <div class="notes">
-      <div><h3>Soukromí</h3><p>Rozšíření běží jen na instagram.com a&nbsp;youtube.com. Nic neukládá a&nbsp;nikam nic neposílá.</p></div>
-      <div><h3>Vypnutí</h3><p>Na stránce s&nbsp;rozšířeními ho jedním přepínačem vypneš nebo ho úplně odebereš.</p></div>
+      <div><h3>Vypnutí a&nbsp;pauza</h3><p>Klikni na ikonu rozšíření. Instagram a&nbsp;YouTube tam vypneš každý zvlášť. Nebo všechno povolíš na 15 minut a&nbsp;pak se to samo zase zapne.</p></div>
+      <div><h3>Soukromí</h3><p>Rozšíření běží jen na instagram.com a&nbsp;youtube.com. Pamatuje si jen přepínače, a&nbsp;to přímo v&nbsp;Chromu. Nikam nic neposílá.</p></div>
+      <div><h3>Nová verze</h3><p>Přidáš ji stejně jako první. Nahradí tu starou a&nbsp;přepínače zůstanou, jak byly.</p></div>
       <div><h3>Kdyby něco prosáklo</h3><p>Instagram i&nbsp;YouTube svoje stránky občas předělají. Když se Reels nebo Shorts někde znovu objeví, je potřeba rozšíření upravit.</p></div>
     </div>
   </section>
@@ -246,17 +255,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <footer><div class="wrap"><span>Rozšíření není nijak spojené s&nbsp;Instagramem ani YouTube.</span><a href="https://github.com/Numsik/bez-reels-a-shorts">Kód na GitHubu</a></div></footer>
 
 <script>
-// Ukázka začne vypnutá a jednou se sama zapne, aby byl vidět rozdíl. Bez skriptu zůstane zapnutá.
-const on = document.getElementById('on');
+// Ukázka začne vypnutá a každé okno se jednou samo zapne, aby byl vidět rozdíl. Bez skriptu zůstane zapnutá.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  on.checked = false;
-  let touched = false;
-  on.addEventListener('change', () => { touched = true; });
-  new IntersectionObserver(([entry], io) => {
-    if (!entry.isIntersecting) return;
-    io.disconnect();
-    setTimeout(() => { if (!touched) on.checked = true; }, 1400);
-  }, { threshold: .55 }).observe(document.querySelector('.windows'));
+  document.querySelectorAll('.side').forEach((side, i) => {
+    const input = side.querySelector('input');
+    let touched = false;
+    input.checked = false;
+    input.addEventListener('change', () => { touched = true; });
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => { if (!touched) input.checked = true; }, 1200 + i * 500);
+    }, { threshold: .6 }).observe(side);
+  });
 }
 </script>
 </body>

@@ -1,4 +1,3 @@
-// Kam poslat místo téhle adresy (null = stránka je v pořádku).
 function redirectFor(path) {
   // Jeden konkrétní Short otevři jako normální video.
   const short = path.match(/^\/shorts\/([\w-]+)/);
@@ -10,24 +9,7 @@ function redirectFor(path) {
   return tab ? tab[1] : null;
 }
 
-let leaving = false;
-
-function check() {
-  if (leaving) return;
-  const target = redirectFor(location.pathname);
-  if (!target) return;
-  leaving = true;
-  location.replace(target);
-}
-
-check();
-// YouTube přepíná stránky bez znovunačtení, proto adresu hlídáme pořád.
-navigation.addEventListener('currententrychange', check);
-// Návrat tlačítkem Zpět může stránku obnovit z paměti i s nastaveným leaving.
-addEventListener('pageshow', () => {
-  leaving = false;
-  check();
-});
+guard('youtube', redirectFor);
 
 // Filtr „Shorts“ nad výsledky hledání se dá poznat jen podle textu, a to CSS neumí.
 // Musí pryč: ukázal by samé schované Shorts a YouTube by na pozadí načítal další
@@ -38,6 +20,7 @@ function markShortsFilter() {
   }
 }
 
+markShortsFilter();
 new MutationObserver(markShortsFilter).observe(document, {
   childList: true,
   characterData: true,

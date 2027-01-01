@@ -1,7 +1,10 @@
-/* Reels v levém menu a záložka Reels na profilech (i s obalem, ať nezbyde mezera) */
-a[href$="/reels/"],
-div:has(> a[href$="/reels/"]:only-child) {
-  display: none !important;
+/* Platí, jen když je přepínač v okénku zapnutý. Značku data-guard-off dává common.js. */
+html:not([data-guard-off]) {
+  /* Reels v levém menu a záložka Reels na profilech (i s obalem, ať nezbyde mezera) */
+  a[href$="/reels/"],
+  div:has(> a[href$="/reels/"]:only-child) {
+    display: none !important;
+  }
 }
 
 /* Hledat: pod vyhledávacím polem schovej přepínač i mřížku videí.

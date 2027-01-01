@@ -1,0 +1,45 @@
+/* Vzhled okénka pod ikonou (popup) a stránky po přidání rozšíření (welcome) */
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --ink: #15181e; --muted: #525c6c; --line: #cfd6e1; --off: #b9c3d2; --red: #dc2f45;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171a20; --ink: #eef1f5; --muted: #9ea8b8; --line: #39414d; --off: #4a5463; --red: #ff4d5e; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.popup { width: 292px; padding: 8px 18px 18px; }
+.popup fieldset { margin: 0; padding: 0; border: 0; }
+.popup fieldset:disabled { opacity: .5; }
+.popup label { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); font-weight: 600; cursor: pointer; }
+.popup :disabled label { cursor: default; }
+
+/* Slovo se přeškrtne, když je přepínač zapnutý */
+.popup b { position: relative; font-weight: inherit; }
+.popup b::after { content: ""; position: absolute; inset: 45% -3px auto; height: 2.5px; border-radius: 3px; background: var(--red); transform: rotate(-9deg); clip-path: inset(0 100% 0 0); transition: clip-path .25s; }
+.popup label:has(:checked) b::after { clip-path: inset(0); }
+
+.popup input { appearance: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 26px; background: var(--off); cursor: inherit; transition: background .2s; }
+.popup input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: translate .2s; }
+.popup input:checked { background: var(--red); }
+.popup input:checked::before { translate: 18px 0; }
+
+.popup p { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.popup p:empty { display: none; }
+.popup button { width: 100%; margin-top: 14px; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.popup button:hover { border-color: currentColor; }
+
+.welcome main { width: min(560px, 100% - 40px); margin: 14vh auto 40px; font-size: 18px; line-height: 1.55; }
+.welcome h1 { margin: 22px 0 10px; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.1; letter-spacing: -.035em; }
+.welcome p { margin: 0; text-wrap: pretty; }
+.welcome .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 34px; }
+.welcome a { padding: 11px 20px; border-radius: 11px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
+.welcome a:hover { background: var(--red); color: #fff; }
+.welcome ul { margin: 0; padding: 22px 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--muted); font-size: 16px; }
+.welcome li + li { margin-top: 12px; }
+.welcome strong { color: var(--ink); }
+
+.loading *, .loading ::before, .loading ::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }

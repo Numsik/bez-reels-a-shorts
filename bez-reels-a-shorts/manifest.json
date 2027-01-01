@@ -1,24 +1,34 @@
 {
   "manifest_version": 3,
   "name": "Bez Reels a Shorts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Instagram bez Reels, v Hledat zůstane jen vyhledávání. YouTube bez Shorts.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0rOMHd5q82QT6lEPsnFdlPwvgNqGhbeEYlF5A4DnMq3bxCmIWUmE5KmdYmDjQ9NUlIERuS42tCq8pS4spmuSljz4uTS4oR7CQLhsfsVfayAzfiAXTLHPGVhesTpRj510sLIlVmOkRnV+UihdUc4uzwV3OVRrtDyp/QUFqz3dxF32yF638lJGFbZKcdOIytwrTADRTBuslHIl7UCgqVFGklD5Pd/EAYXgOu4jemqEC2ZFbHbjhCTiKCT9j9zsQXHDh1s2SgreYR5y12wFgO+gg73wZIxzbFCUru5lUgSj+SsurapHubYZwRg1o+FxwfXBNvKPlCFkk3DURHakX+8QKQIDAQAB",
   "icons": {
     "16": "icons/16.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
   },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.instagram.com/*", "https://www.youtube.com/*"],
   "content_scripts": [
     {
       "matches": ["https://www.instagram.com/*"],
       "css": ["instagram.css"],
-      "js": ["instagram.js"],
+      "js": ["common.js", "instagram.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["https://www.youtube.com/*"],
       "css": ["youtube.css"],
-      "js": ["youtube.js"],
+      "js": ["common.js", "youtube.js"],
       "run_at": "document_start"
     }
   ]
