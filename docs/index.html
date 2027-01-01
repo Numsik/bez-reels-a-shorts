@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bez Reels a Shorts: rozšíření do Chromu</title>
+<meta name="description" content="Rozšíření do Chromu, které schová Reels na Instagramu a Shorts na YouTube. Hledání, zprávy i běžná videa zůstanou.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bez Reels a Shorts">
+<meta property="og:description" content="Rozšíření do Chromu, které schová Reels na Instagramu a Shorts na YouTube.">
+<meta property="og:url" content="https://numsik.github.io/bez-reels-a-shorts/">
+<meta property="og:image" content="https://numsik.github.io/bez-reels-a-shorts/icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #e9edf3; --panel: #fff; --ink: #15181e; --muted: #525c6c; --line: #cfd6e1;
+  --soft: #e3e8f0; --tile: #c6cfdd; --red: #dc2f45;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014; --panel: #171a20; --ink: #eef1f5; --muted: #9ea8b8; --line: #2b313b;
+    --soft: #20252d; --tile: #353d49; --red: #ff4d5e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-block: 22px; font-size: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+.brand img { display: block; border-radius: 8px; }
+
+.hero { padding-block: clamp(36px, 7vw, 84px) clamp(36px, 6vw, 68px); }
+h1 { margin: 0; font-size: clamp(1.85rem, 8.3vw, 5.3rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 800; }
+h1 span { display: block; }
+.cut { position: relative; display: inline-block; font-weight: inherit; }
+.cut::after { content: ""; position: absolute; left: -.07em; right: -.07em; top: .53em; height: .12em; border-radius: 1em; background: var(--red); transform: rotate(-8deg); }
+.lead { max-width: 34em; margin: 26px 0 0; font-size: clamp(1.08rem, 2vw, 1.3rem); color: var(--muted); text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin: 32px 0 0; }
+.btn { padding: 15px 26px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+.btn:hover { background: var(--red); color: #fff; }
+.small { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+
+/* Ukázka: přepínač a dvě okna */
+.switch { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; font-weight: 600; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 52px; height: 30px; margin: 0; cursor: pointer; }
+.switch i { width: 52px; height: 30px; border-radius: 30px; background: var(--tile); position: relative; transition: background .25s; }
+.switch i::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 22px; border-radius: 50%; background: #fff; transition: translate .25s; }
+.switch input:checked + i { background: var(--red); }
+.switch input:checked + i::after { translate: 22px 0; }
+.switch input:focus-visible + i { outline: 3px solid var(--red); outline-offset: 3px; }
+.switch .yes, .switch input:checked ~ span .no { display: none; }
+.switch input:checked ~ span .yes { display: inline; }
+
+.windows { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px; }
+.win { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.url { padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.body { display: grid; grid-template-columns: 92px minmax(0, 1fr); height: 348px; }
+.menu { margin: 0; padding: 14px 0 0 16px; list-style: none; font-size: 14px; }
+.menu li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s, opacity .3s; }
+.menu li > span { overflow: hidden; min-height: 0; }
+.menu li > span > em { display: block; padding: 6px 0; font-style: normal; }
+.menu .here { font-weight: 700; }
+.menu .gone { color: var(--red); font-weight: 600; }
+.page { padding: 16px; min-width: 0; overflow: hidden; }
+.find { padding: 7px 14px; border-radius: 20px; background: var(--soft); color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 12px; }
+.grid b, .tall b { position: relative; display: block; border-radius: 6px; transition: opacity .4s, scale .4s; }
+.grid b { aspect-ratio: 4 / 5; }
+.tall { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tall b { aspect-ratio: 9 / 15; }
+.grid b::after, .tall b::after { content: ""; position: absolute; top: 7px; right: 7px; border: solid transparent; border-width: 5px 0 5px 9px; border-left-color: #fff; }
+.tiles b:nth-child(6n+1) { background: linear-gradient(160deg, #ff8a3c, #e0294f); }
+.tiles b:nth-child(6n+2) { background: linear-gradient(200deg, #31c4f5, #3b4ce0); }
+.tiles b:nth-child(6n+3) { background: linear-gradient(150deg, #ffd23e, #f2742b); }
+.tiles b:nth-child(6n+4) { background: linear-gradient(190deg, #b65cf5, #e5408f); }
+.tiles b:nth-child(6n+5) { background: linear-gradient(170deg, #3edc97, #128a9c); }
+.tiles b:nth-child(6n) { background: linear-gradient(210deg, #ff6f91, #7a3df0); }
+.videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.videos + .videos { margin-top: 14px; }
+.videos s { display: block; text-decoration: none; }
+.videos s::before { content: ""; display: block; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--tile); }
+.videos s::after { content: ""; display: block; width: 74%; height: 7px; margin-top: 7px; border-radius: 4px; background: var(--soft); }
+.shelf { display: grid; grid-template-rows: 1fr; margin-top: 14px; transition: grid-template-rows .55s, opacity .3s; }
+.shelf > div { overflow: hidden; min-height: 0; }
+.shelf p { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--red); }
+.shelf .tall { padding-bottom: 14px; }
+.demo:has(#on:checked) .gone, .demo:has(#on:checked) .shelf { grid-template-rows: 0fr; opacity: 0; }
+.demo:has(#on:checked) .grid b { opacity: 0; scale: .92; }
+
+h2 { margin: 0 0 26px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; }
+h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+section { padding-block: clamp(34px, 5vw, 56px); }
+.demo { padding-top: 0; }
+
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; }
+.sites h3 { padding-bottom: 12px; border-bottom: 3px solid var(--ink); font-size: 1.3rem; }
+.sites dt { margin-top: 18px; font-weight: 700; }
+.sites dt.off { color: var(--red); }
+.sites dl, .sites dd { margin: 0; }
+.sites ul { margin: 4px 0 0; padding-left: 1.15em; }
+.sites li { margin-top: 4px; }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: krok; }
+.steps > li { counter-increment: krok; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 420px); gap: 4px 28px; align-items: start; padding-block: 24px; border-top: 1px solid var(--line); }
+.steps > li::before { content: counter(krok); font-size: 2.1rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--red); }
+.steps p { margin: 6px 0 0; color: var(--muted); text-wrap: pretty; }
+.steps code { font-size: .92em; color: var(--ink); overflow-wrap: anywhere; }
+
+/* Obrázky k návodu */
+.fig { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px; font-size: 14px; line-height: 1.3; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.addr { flex: 1; height: 26px; border-radius: 13px; background: var(--soft); }
+.dot { width: 18px; height: 18px; border-radius: 50%; background: var(--tile); }
+.bar svg { display: block; width: 20px; height: 20px; }
+.hit { outline: 2.5px solid var(--red); outline-offset: 5px; border-radius: 6px; }
+.pop { width: 214px; margin: 16px 30px 0 auto; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.pop u { display: block; height: 9px; width: 70%; margin-bottom: 11px; border-radius: 5px; background: var(--soft); }
+.pop span { display: inline-block; margin: 6px 0 4px; font-weight: 600; }
+.ext { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 14px; }
+.dev { display: inline-flex; align-items: center; gap: 8px; }
+.dev::after { content: ""; width: 30px; height: 17px; border-radius: 17px; background: radial-gradient(circle at 21.5px 50%, #fff 6px, var(--red) 6.5px); }
+.acts { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
+.acts span { padding: 6px 11px; border-radius: 16px; background: var(--soft); }
+.acts .hit { border-radius: 16px; outline-offset: 3px; font-weight: 600; }
+
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 40px; }
+.notes p { margin: 6px 0 0; color: var(--muted); text-wrap: pretty; }
+footer { margin-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px 40px; }
+
+@media (max-width: 820px) {
+  .windows, .sites, .notes { grid-template-columns: minmax(0, 1fr); }
+  .steps > li { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; }
+  .steps .fig { grid-column: 1 / -1; margin-top: 16px; }
+}
+@media (max-width: 420px) { .body { grid-template-columns: 80px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cut::after { animation: cut .5s cubic-bezier(.2, .8, .2, 1) .45s backwards; transform-origin: 0 50%; }
+  h1 span + span .cut::after { animation-delay: .75s; }
+  @keyframes cut { from { transform: rotate(-8deg) scaleX(0); } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" width="32" height="32" alt="">Bez Reels a&nbsp;Shorts</a>
+  <a href="https://github.com/Numsik/bez-reels-a-shorts">Kód na GitHubu</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1><span>Instagram bez <b class="cut">Reels</b>.</span> <span>YouTube bez <b class="cut">Shorts</b>.</span></h1>
+    <p class="lead">Rozšíření do Chromu, které schová nekonečný proud krátkých videí. Hledání, zprávy i&nbsp;běžná videa zůstanou.</p>
+    <p class="cta"><a class="btn" href="bez-reels-a-shorts.zip" download>Stáhnout rozšíření</a><a href="#instalace">Jak ho nainstalovat</a></p>
+    <p class="small">ZIP, 9 kB, zdarma. Pro Chrome na počítači.</p>
+  </div>
+
+  <section class="wrap demo" id="ukazka" aria-label="Ukázka, co rozšíření dělá">
+    <label class="switch"><input type="checkbox" role="switch" id="on" checked><i></i><span>Rozšíření je <span class="yes">zapnuté</span><span class="no">vypnuté</span></span></label>
+    <div class="windows" aria-hidden="true">
+      <div class="win">
+        <div class="url">instagram.com</div>
+        <div class="body">
+          <ul class="menu"><li><span><em>Domů</em></span></li><li class="gone"><span><em>Reels</em></span></li><li><span><em>Zprávy</em></span></li><li class="here"><span><em>Hledat</em></span></li><li><span><em>Profil</em></span></li></ul>
+          <div class="page"><div class="find">Hledat</div><div class="grid tiles"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+        </div>
+      </div>
+      <div class="win">
+        <div class="url">youtube.com</div>
+        <div class="body">
+          <ul class="menu"><li class="here"><span><em>Domů</em></span></li><li class="gone"><span><em>Shorts</em></span></li><li><span><em>Odběry</em></span></li><li><span><em>Historie</em></span></li></ul>
+          <div class="page"><div class="videos"><s></s><s></s><s></s></div><div class="shelf"><div><p>Shorts</p><div class="tall tiles"><b></b><b></b><b></b><b></b><b></b></div></div></div><div class="videos"><s></s><s></s><s></s></div><div class="videos"><s></s><s></s><s></s></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Co zmizí a&nbsp;co zůstane</h2>
+    <div class="sites">
+      <div>
+        <h3>Instagram</h3>
+        <dl>
+          <dt class="off">Zmizí</dt>
+          <dd><ul><li>Reels v&nbsp;menu i&nbsp;na profilech</li><li>mřížka videí pod vyhledáváním</li></ul></dd>
+          <dt>Zůstane</dt>
+          <dd><ul><li>vyhledávací pole a&nbsp;všechny výsledky</li><li>domovská stránka, příběhy a&nbsp;zprávy</li><li>video, na které ti někdo pošle odkaz, jen bez dalšího scrollování</li></ul></dd>
+        </dl>
+      </div>
+      <div>
+        <h3>YouTube</h3>
+        <dl>
+          <dt class="off">Zmizí</dt>
+          <dd><ul><li>Shorts v&nbsp;menu, na domovské stránce a&nbsp;v&nbsp;odběrech</li><li>Shorts ve vyhledávání, na kanálech a&nbsp;vedle videí</li></ul></dd>
+          <dt>Zůstane</dt>
+          <dd><ul><li>všechna běžná videa</li><li>konkrétní Short z&nbsp;odkazu, otevře se jako normální video</li></ul></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="instalace">
+    <h2>Instalace</h2>
+    <ol class="steps">
+      <li>
+        <div><h3>Stáhni ZIP a&nbsp;rozbal ho</h3><p>Složku dej někam, kde zůstane, třeba do Dokumentů. Chrome rozšíření čte přímo z&nbsp;ní, takže ji pak nemaž.</p></div>
+      </li>
+      <li>
+        <div><h3>Otevři stránku s&nbsp;rozšířeními</h3><p>V&nbsp;Chromu klikni vpravo nahoře na ikonu puzzle a&nbsp;pak na „Spravovat rozšíření“. Nebo napiš do adresního řádku <code>chrome://extensions</code>.</p></div>
+        <div class="fig" aria-hidden="true">
+          <div class="bar"><span class="addr"></span><i class="dot"></i><i class="dot"></i><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4.5a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h1.500a2 2 0 0 1 0 4H18v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4h1a2 2 0 0 0 0-4H4V7a1 1 0 0 1 1-1h4z"/></svg></span><i class="dot"></i></div>
+          <div class="pop"><u></u><u></u><span class="hit">Spravovat rozšíření</span></div>
+        </div>
+      </li>
+      <li>
+        <div><h3>Zapni „Režim pro vývojáře“</h3><p>Přepínač je na stránce vpravo nahoře. Po zapnutí se objeví nová řada tlačítek.</p></div>
+        <div class="fig ext" aria-hidden="true"><strong>Rozšíření</strong><span class="dev hit">Režim pro vývojáře</span></div>
+      </li>
+      <li>
+        <div><h3>Klikni na „Načíst rozbalené“</h3><p>Vyber rozbalenou složku <code>bez-reels-a-shorts</code>, přímo tu, ve které leží soubor <code>manifest.json</code>.</p></div>
+        <div class="fig ext" aria-hidden="true"><div class="acts"><span class="hit">Načíst rozbalené</span><span>Zabalit rozšíření</span><span>Aktualizovat</span></div></div>
+      </li>
+      <li>
+        <div><h3>Obnov karty s&nbsp;Instagramem a&nbsp;YouTube</h3><p>Změna se projeví až po novém načtení stránky.</p></div>
+      </li>
+    </ol>
+    <p class="small">V&nbsp;anglickém Chromu hledej Manage extensions, Developer mode a&nbsp;Load unpacked.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Dobré vědět</h2>
+    <div class="notes">
+      <div><h3>Soukromí</h3><p>Rozšíření běží jen na instagram.com a&nbsp;youtube.com. Nic neukládá a&nbsp;nikam nic neposílá.</p></div>
+      <div><h3>Vypnutí</h3><p>Na stránce s&nbsp;rozšířeními ho jedním přepínačem vypneš nebo ho úplně odebereš.</p></div>
+      <div><h3>Kdyby něco prosáklo</h3><p>Instagram i&nbsp;YouTube svoje stránky občas předělají. Když se Reels nebo Shorts někde znovu objeví, je potřeba rozšíření upravit.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Rozšíření není nijak spojené s&nbsp;Instagramem ani YouTube.</span><a href="https://github.com/Numsik/bez-reels-a-shorts">Kód na GitHubu</a></div></footer>
+
+<script>
+// Ukázka začne vypnutá a jednou se sama zapne, aby byl vidět rozdíl. Bez skriptu zůstane zapnutá.
+const on = document.getElementById('on');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  on.checked = false;
+  let touched = false;
+  on.addEventListener('change', () => { touched = true; });
+  new IntersectionObserver(([entry], io) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    setTimeout(() => { if (!touched) on.checked = true; }, 1400);
+  }, { threshold: .55 }).observe(document.querySelector('.windows'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Levé menu, plné i zúžené */
+ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
+
+/* Celé řady Shorts: domovská stránka, odběry, hledání, kanály, vedle videa */
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-reel-shelf-renderer,
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+
+/* Jednotlivé Shorts zamíchané mezi videi */
+ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+yt-lockup-view-model:has(a[href^="/shorts/"]),
+
+/* Záložka Shorts na kanálech */
+yt-tab-shape[tab-title="Shorts"],
+
+/* Filtr Shorts ve vyhledávání: tlačítko nad výsledky (značku dává youtube.js)
+   a volba v dialogu Filtry */
+yt-chip-cloud-chip-renderer[data-shorts-filter],
+ytd-search-filter-renderer:has(#label[title$="Shorts"]) {
+  display: none !important;
+}

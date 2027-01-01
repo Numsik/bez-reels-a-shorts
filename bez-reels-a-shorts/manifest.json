@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Bez Reels a Shorts",
+  "version": "1.0.0",
+  "description": "Instagram bez Reels, v Hledat zůstane jen vyhledávání. YouTube bez Shorts.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "css": ["instagram.css"],
+      "js": ["instagram.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["youtube.css"],
+      "js": ["youtube.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

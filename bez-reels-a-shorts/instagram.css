@@ -1,0 +1,21 @@
+/* Reels v levém menu a záložka Reels na profilech (i s obalem, ať nezbyde mezera) */
+a[href$="/reels/"],
+div:has(> a[href$="/reels/"]:only-child) {
+  display: none !important;
+}
+
+/* Hledat: pod vyhledávacím polem schovej přepínač i mřížku videí.
+   Výsledky hledání jsou ve stejném bloku jako pole, takže zůstanou vidět.
+   Druhý selektor je pojistka, kdyby Instagram stránku přeskládal.
+
+   Schválně visibility, ne display: none. Bez mřížky by stránka byla krátká
+   a Instagram by na pozadí načítal další a další videa pořád dokola. */
+html[data-only-search] main > div > div:has(input) ~ div,
+html[data-only-search] main div:has(a[href^="/p/"], a[href*="/reel/"]):not(:has(input)) {
+  visibility: hidden !important;
+}
+
+/* Neviditelná mřížka pořád zabírá místo, tak ať se k ní nedá rolovat. */
+html[data-only-search]:has(main a[href^="/p/"], main a[href*="/reel/"]) {
+  overflow: hidden !important;
+}
