@@ -140,9 +140,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (max-width: 420px) { .body { grid-template-columns: 80px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) {
-  .cut::after { animation: cut .5s cubic-bezier(.2, .8, .2, 1) .45s backwards; transform-origin: 0 50%; }
+  .cut::after { animation: cut .5s cubic-bezier(.2, .8, .2, 1) .45s backwards; }
   h1 span + span .cut::after { animation-delay: .75s; }
-  @keyframes cut { from { transform: rotate(-8deg) scaleX(0); } }
+  @keyframes cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
