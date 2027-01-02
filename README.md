@@ -22,10 +22,11 @@ V anglickém Chromu hledej **Developer mode** a **Load unpacked**.
 
 Po přidání nemusíš nic nastavovat, schovává se hned. Když chceš něco změnit, klikni na ikonu rozšíření vpravo nahoře. Pokud ji nevidíš, je pod ikonou puzzle a špendlíkem si ji připneš na lištu.
 
-![Okénko rozšíření: dva přepínače a tlačítko Povolit na 15 minut, vedle stejné okénko během pauzy](docs/img/okenko.png)
+![Okénko rozšíření: dva přepínače a tlačítko Povolit na 15 minut, vedle otázka „Fakt chceš zpátky Reels?“ s odpočtem a nakonec okénko během pauzy](docs/img/okenko.png)
 
 - **Instagram bez Reels** a **YouTube bez Shorts** vypneš a zapneš každý zvlášť.
 - **Povolit na 15 minut** všechno na chvíli ukáže a pak se to samo zase schová. Dřív to vrátíš tlačítkem **Zapnout hned**.
+- **Vypnout ani povolit to nejde hned.** Okénko se nejdřív zeptá, jestli to fakt chceš, a začne odpočítávat 5 minut. Odpočet běží, i když okénko zavřeš. Potom máš 10 minut na potvrzení, jinak se čeká znovu. Zapnout to jde vždycky hned.
 
 ## Co zmizí a co zůstane
 
@@ -51,7 +52,7 @@ Odebereš ho na stránce `chrome://extensions` tlačítkem **Odebrat**. Potom m�
 
 ## Soukromí
 
-Rozšíření běží jen na instagram.com a youtube.com. Pamatuje si jen přepínače a pauzu, a to přímo v Chromu. Nikam nic neposílá.
+Rozšíření běží jen na instagram.com a youtube.com. Pamatuje si jen přepínače, pauzu a odpočet, a to přímo v Chromu. Nikam nic neposílá.
 
 Není nijak spojené s Instagramem ani YouTube.
 
